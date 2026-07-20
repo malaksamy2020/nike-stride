@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Cart</title>
+  <link rel="stylesheet" href="css/cart.css">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f8f8f8;
+  color: #333;
+}
+
+header {
+  background: #111;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+.cart-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1rem;
+}
+
+.cart-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  margin-right: 1rem;
+  border-radius: 5px;
+}
+
+.item-info {
+  display: flex;
+  align-items: center;
+}
+
+.item-name {
+  font-weight: bold;
+}
+
+.item-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.total {
+  text-align: right;
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+.checkout-btn {
+  display: block;
+  margin-left: auto;
+  padding: 0.75rem 1.5rem;
+  background: #111;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Your Shopping Cart</h1>
+  </header>
+
+  <main class="cart-container">
+    <div id="cart-items"></div>
+    <div class="total" id="cart-total">Total: $0.00</div>
+    <button onclick="checkout()" class="checkout-btn">Checkout</button>
+  </main>
+
+   <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartItems = document.getElementById("cart-items");
+      const cartTotal = document.getElementById("cart-total");
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+        cartTotal.textContent = "";
+        return;
+      }
+
+      let total = 0;
+      cartItems.innerHTML = "";
+      cart.forEach(item => {
+        cartItems.innerHTML += `
+          <div>
+            ${item.name} - $${item.price} × ${item.quantity}
+          </div>
+        `;
+        total += item.price * item.quantity;
+      });
+
+      cartTotal.textContent = "Total: $" + total.toFixed(2);
+    }
+
+    document.addEventListener("DOMContentLoaded", renderCart);
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nike Smart Insole</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  
+  <header class="navbar">
+  <a href="index.html" class="logo-link">
+    <img src="images/nikelogo.png" alt="Nike Smart Insole Logo" class="logo" />
+    Nike 
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#men">Men</a></li>
+      <li><a href="#women">Women</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+  
+
+  <!-- 🔹 Video Section -->
+  <section class="video-section">
+
+    <video autoplay muted loop class="product-video">
+      <source src="videos/insole.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="video-overlay">
+      <h1>Nike Stride+</h1>
+      <p>Next-Gen Comfort. Real-Time Performance Data.</p>
+    </div>
+  </section>
+
+  <!-- 🔹 Product Info -->
+  <section class="product-page">
+    <div class="product-image">
+      <img src="images/insole.jpeg" alt="Nike Smart Insole">
+    </div>
+    <div class="product-details">
+      <h2>Nike Stride +</h2>
+      <p class="price">$129.99</p>
+      <p>Track steps, posture, balance, and pressure points. Perfect for athletes and recovery. Durable and lightweight with embedded sensors.</p>
+      <div class="button-group">
+        <button class="add-to-cart-btn" onclick="addToCart()">Add to Cart</button>
+        <a href="checkout.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Explanatory Images Section -->
+  <section class="features-gallery">
+    <h2>How It Works</h2>
+    <div class="feature-items">
+      <div class="feature-card">
+        <img src="images/weight.jpeg" alt="Sensor Tech">
+        <p>Advanced Sensor Tech for precise foot analysis.</p>
+      </div>
+      <div class="feature-card">
+        <img src="images/feature-app.jpg" alt="App Integration">
+        <p>Syncs with Nike App for performance insights.</p>
+      </div>
+      <div class="feature-card">
+        <img src="images/feature-design.jpg" alt="Ergonomic Design">
+        <p>Ergonomic design for all-day comfort.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function addToCart() {
+      alert("Nike Smart Insole added to cart!");
+    }
+  </script>
+
+</body>
+</html>
